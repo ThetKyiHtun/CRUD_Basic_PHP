@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic CRUD Project</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+               <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-6">
+                            <div class="card-title">Posts</div>
+                        </div>
+                        <div class="col-6">
+                            <a href="post-creation.php"  class="theme-primary btn-solid btn-styled float-end">+ Add New</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                     <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Title</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php
+                            include("connect.php");
+                            $posts = mysqli_query($db, "SELECT * FROM posts");
+                            foreach ($posts as $post) {
+                        ?>
+                        <tr>
+                            <td><?php echo $post['id']; ?></td>
+                            <td><?php echo $post['title']; ?></td>
+                            <td><?php echo $post['description']; ?></td>
+                            <td>
+                                <button type="button" class="theme-primary btn-solid btn-styled">Edit</button>
+                                <button type="button" class="theme-danger btn-solid btn-styled">Delete</button>
+                            </td>
+                        </tr>
+                        <?php 
+                            } 
+                        ?>
+                    </tbody>
+                </table>
+                </div>
+                <div class="card-footer">
+
+                </div>
+               </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+
+</body>
+</html>
