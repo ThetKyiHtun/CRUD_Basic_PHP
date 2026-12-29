@@ -58,8 +58,8 @@ session_start();
                                         <td><?php echo $post['title']; ?></td>
                                         <td><?php echo $post['description']; ?></td>
                                         <td>
-                                            <button type="button" class="theme-primary btn-solid btn-styled">Edit</button>
-                                            <button type="button" class="theme-danger btn-solid btn-styled">Delete</button>
+                                            <a href="edit.php?postId=<?php echo $post['id'] ?>" class="theme-primary btn-solid btn-styled">Edit</a>
+                                            <a href="delete.php" class="theme-danger btn-solid btn-styled">Delete</a>
                                         </td>
                                     </tr>
                                 <?php

@@ -15,7 +15,7 @@ session_start();
 <body>
     <?php
     include 'connect.php';
-    if (isset($_POST['create-post-btn'])) {
+    if (isset($_POST['create_post_btn'])) {
         $title = $_POST['title'];
         $description = $_POST['description'];
 
@@ -64,7 +64,7 @@ session_start();
 
                     </div>
                     <div class="card-footer">
-                        <button type="submit" name="create-post-btn" class="theme-primary btn-solid btn-styled">Create
+                        <button type="submit" name="create_post_btn" class="theme-primary btn-solid btn-styled">Create
                             Post</button>
                     </div>
                 </div>
