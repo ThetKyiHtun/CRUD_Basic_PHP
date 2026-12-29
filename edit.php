@@ -38,8 +38,20 @@ session_start();
         $postId = $_POST['post_id'];
         $title = $_POST['title'];
         $description = $_POST['description'];
-        mysqli_query($db, "UPDATE posts SET title ='$title', description = '$description' WHERE id = $postId");
-        header('location:index.php');
+
+        if(empty($title)){
+            $titleError = "The title is required";
+        }
+        if(empty($description)){
+            $descriptionError = "The description is required";
+        }
+
+        if(!empty($title)&&!empty($description)){
+            mysqli_query($db, "UPDATE posts SET title ='$title', description = '$description' WHERE id = $postId");
+            $_SESSION['SuccessMsg']='A post updated successfully';
+            header('location:index.php');
+        }
+        
     }
     
 
