@@ -29,12 +29,15 @@ session_start();
                         </div>
                     </div>
                     <div class="card-body">
-                        <?php 
-                            if(!empty($_SESSION['SuccessMsg'])){
-                                echo $_SESSION['SuccessMsg'];
-                                unset($_SESSION['SuccessMsg']);
-                            }    
-                        ?>
+                        <?php if(isset($_SESSION['SuccessMsg'])):?>
+                            <div class="alert theme-success " role="alert">
+                                <?php
+                                    echo $_SESSION['SuccessMsg'];
+                                    unset($_SESSION['SuccessMsg']);
+                                ?>    
+                                <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        <?php endif ?>
                         <table class="table table-bordered">
                             <thead>
                                 <tr>
